@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: vet
+      MYSQL_USER: miguel
+      MYSQL_PASSWORD: miguel.vet
+    ports:
+      - "5432:5431"
+    volumes:
+      - postgresql_data:/var/lib/mysql
+volumes:
+  postgresql_data:
